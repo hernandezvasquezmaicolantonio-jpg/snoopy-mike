@@ -1,0 +1,182 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #050816;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* ESCENA */
+.scene {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+/* SNOOPY */
+.snoopy {
+  position: absolute;
+  bottom: 80px;
+  left: -150px;
+  animation: caminarPantalla 12s linear infinite;
+}
+
+/* CABEZA */
+.head {
+  width: 120px;
+  height: 100px;
+  background: white;
+  border-radius: 50%;
+  position: relative;
+}
+
+/* OREJA */
+.ear {
+  width: 35px;
+  height: 80px;
+  background: black;
+  border-radius: 20px;
+  position: absolute;
+  left: -18px;
+  top: 20px;
+}
+
+/* OJO */
+.eye {
+  width: 8px;
+  height: 8px;
+  background: black;
+  border-radius: 50%;
+  position: absolute;
+  right: 45px;
+  top: 40px;
+}
+
+/* NARIZ */
+.nose {
+  width: 18px;
+  height: 14px;
+  background: black;
+  border-radius: 50%;
+  position: absolute;
+  right: 15px;
+  top: 55px;
+}
+
+/* CUERPO */
+.body {
+  width: 90px;
+  height: 80px;
+  background: white;
+  border-radius: 40px;
+  margin-left: 15px;
+  position: relative;
+}
+
+/* BRAZOS (ABRAZANDO) */
+.arm {
+  width: 45px;
+  height: 15px;
+  background: white;
+  position: absolute;
+  top: 25px;
+  border-radius: 10px;
+}
+
+.arm.left {
+  left: -30px;
+  transform: rotate(25deg);
+}
+
+.arm.right {
+  right: -30px;
+  transform: rotate(-25deg);
+}
+
+/* PIERNAS */
+.leg {
+  width: 20px;
+  height: 40px;
+  background: white;
+  position: absolute;
+  bottom: -35px;
+  border-radius: 10px;
+  animation: caminar 0.6s infinite alternate;
+}
+
+.leg.left { left: 20px; }
+.leg.right { right: 20px; animation-delay: 0.3s; }
+
+/* CORAZÓN */
+.heart {
+  width: 30px;
+  height: 30px;
+  background: red;
+  position: absolute;
+  top: 110px;
+  left: 45px;
+  transform: rotate(45deg);
+  animation: latir 1s infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  width: 30px;
+  height: 30px;
+  background: red;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart::before { top: -15px; }
+.heart::after { left: -15px; }
+
+/* WOODSTOCK */
+.woodstock {
+  width: 28px;
+  height: 28px;
+  background: yellow;
+  border-radius: 50%;
+  position: absolute;
+  top: -25px;
+  right: -40px;
+  animation: volar 1.5s ease-in-out infinite alternate;
+}
+
+/* MENSAJE */
+.mensaje {
+  position: fixed;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-size: 18px;
+}
+
+/* ANIMACIONES */
+@keyframes caminar {
+  from { transform: rotate(10deg); }
+  to { transform: rotate(-10deg); }
+}
+
+@keyframes latir {
+  0% { transform: scale(1) rotate(45deg); }
+  50% { transform: scale(1.3) rotate(45deg); }
+  100% { transform: scale(1) rotate(45deg); }
+}
+
+@keyframes volar {
+  from { transform: translateY(0); }
+  to { transform: translateY(-15px); }
+}
+
+@keyframes caminarPantalla {
+  0% { left: -150px; }
+  50% { left: 50vw; }
+  100% { left: 110vw; }
+}
